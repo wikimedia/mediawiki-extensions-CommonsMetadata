@@ -4,7 +4,9 @@ namespace CommonsMetadata\Hooks;
 
 use MediaWiki\FileRepo\File\File;
 use MediaWiki\Media\FormatMetadata;
+use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Title\Title;
+use MediaWiki\Utils\UrlUtils;
 
 /**
  * @covers \CommonsMetadata\Hooks\SkinAfterBottomScriptsHandler
@@ -25,7 +27,9 @@ class SkinAfterBottomScriptsHandlerTest extends \MediaWikiIntegrationTestCase {
 	public function testGetSchemaElementWithValidFile( $metadata, $expectedSchema ) {
 		$handler = new SkinAfterBottomScriptsHandler(
 			$this->getMockFormat( $metadata ),
-			$this->publicDomainUrl
+			$this->publicDomainUrl,
+			$this->createMock( UrlUtils::class ),
+			$this->createMock( ExtensionRegistry::class ),
 		);
 		$title = $this->getMockTitle();
 		$file = $this->getMockFile( true, MEDIATYPE_BITMAP );
@@ -81,7 +85,9 @@ class SkinAfterBottomScriptsHandlerTest extends \MediaWikiIntegrationTestCase {
 		// back no extended metadata.
 		$handler = new SkinAfterBottomScriptsHandler(
 			$this->getMockFormat( [] ),
-			$this->publicDomainUrl
+			$this->publicDomainUrl,
+			$this->createMock( UrlUtils::class ),
+			$this->createMock( ExtensionRegistry::class ),
 		);
 		$title = $this->getMockTitle();
 		$result = $handler->getSchemaElement( $title, $file );
@@ -105,7 +111,9 @@ class SkinAfterBottomScriptsHandlerTest extends \MediaWikiIntegrationTestCase {
 	public function testGetSchema( $extendedMetadata, $expected ) {
 		$handler = new SkinAfterBottomScriptsHandler(
 			$this->getMockFormat(),
-			$this->publicDomainUrl
+			$this->publicDomainUrl,
+			$this->createMock( UrlUtils::class ),
+			$this->createMock( ExtensionRegistry::class ),
 		);
 		$title = $this->getMockTitle();
 		$file = $this->getMockFile( true, MEDIATYPE_BITMAP );

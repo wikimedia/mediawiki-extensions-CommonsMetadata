@@ -19,9 +19,11 @@ use MediaWiki\Media\FormatMetadata;
 use MediaWiki\Media\Hook\GetExtendedMetadataHook;
 use MediaWiki\Media\Hook\ValidateExtendedMetadataCacheHook;
 use MediaWiki\Parser\ParserOutput;
+use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Skin\Hook\SkinAfterBottomScriptsHook;
 use MediaWiki\Skin\Skin;
 use MediaWiki\Title\Title;
+use MediaWiki\Utils\UrlUtils;
 use Wikimedia\Bcp47Code\Bcp47Code;
 
 /**
@@ -49,6 +51,8 @@ class HookHandler implements
 		private readonly LanguageFallback $languageFallback,
 		private readonly RepoGroup $repoGroup,
 		private readonly TrackingCategories $trackingCategories,
+		private readonly UrlUtils $urlUtils,
+		private readonly ExtensionRegistry $extensionRegistry,
 	) {
 	}
 
@@ -238,7 +242,12 @@ class HookHandler implements
 		$config = $this->configFactory->makeConfig( 'CommonsMetadata' );
 		$publicDomainPageUrl = $config->get( 'CommonsMetadataPublicDomainPageUrl' );
 
-		$handler = new SkinAfterBottomScriptsHandler( $format, $publicDomainPageUrl );
+		$handler = new SkinAfterBottomScriptsHandler(
+			$format,
+			$publicDomainPageUrl,
+			$this->urlUtils,
+			$this->extensionRegistry,
+		);
 
 		$html .= $this->doSkinAfterBottomScripts(
 			$localRepo,

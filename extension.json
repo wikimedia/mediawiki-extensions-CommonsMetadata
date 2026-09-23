@@ -23,7 +23,9 @@
 				"LanguageFactory",
 				"LanguageFallback",
 				"RepoGroup",
-				"TrackingCategories"
+				"TrackingCategories",
+				"UrlUtils",
+				"ExtensionRegistry"
 			]
 		}
 	},

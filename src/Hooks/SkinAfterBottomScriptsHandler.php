@@ -5,9 +5,9 @@ namespace CommonsMetadata\Hooks;
 use MediaWiki\FileRepo\File\File;
 use MediaWiki\Html\Html;
 use MediaWiki\Media\FormatMetadata;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Title\Title;
+use MediaWiki\Utils\UrlUtils;
 
 /**
  * @license GPL-2.0-or-later
@@ -16,6 +16,8 @@ class SkinAfterBottomScriptsHandler {
 	public function __construct(
 		private readonly FormatMetadata $format,
 		private readonly string $publicDomainPageUrl,
+		private readonly UrlUtils $urlUtils,
+		private readonly ExtensionRegistry $extensionRegistry,
 	) {
 	}
 
@@ -98,14 +100,13 @@ class SkinAfterBottomScriptsHandler {
 		}
 		if ( $schemaType === 'AudioObject' || $schemaType === 'VideoObject' ) {
 			$schema[ 'duration' ] = $this->secondsToIso8601Duration( (int)$file->getLength() );
-			if ( ExtensionRegistry::getInstance()->isLoaded( 'TimedMediaHandler' ) ) {
+			if ( $this->extensionRegistry->isLoaded( 'TimedMediaHandler' ) ) {
 				$schema[ 'embedUrl' ] = wfAppendQuery( $title->getCanonicalURL(), [ 'embedplayer' => 'true' ] );
 			}
 		}
 		if ( $schemaType === 'VideoObject' ) {
 			$thumb = $file->transform( [ 'width' => 1200, 'height' => 1200 ] );
-			$schema[ 'thumbnailUrl' ] = (string)MediaWikiServices::getInstance()->getUrlUtils()
-				->expand( $thumb->getUrl(), PROTO_CANONICAL );
+			$schema[ 'thumbnailUrl' ] = (string)$this->urlUtils->expand( $thumb->getUrl(), PROTO_CANONICAL );
 		}
 
 		// Additional MediaObject properties

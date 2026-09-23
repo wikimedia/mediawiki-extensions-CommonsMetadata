@@ -25,7 +25,9 @@ class HookHandlerTest extends TestCase {
 			$services->getLanguageFactory(),
 			$services->getLanguageFallback(),
 			$services->getRepoGroup(),
-			$services->getTrackingCategories()
+			$services->getTrackingCategories(),
+			$services->getUrlUtils(),
+			$services->getExtensionRegistry(),
 		);
 	}
 
