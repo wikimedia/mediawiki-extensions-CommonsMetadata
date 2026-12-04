@@ -1,0 +1,18 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"commonsmetadata-desc": "Estende ła proprietà \"extmetadata\" del moduło API de informasion so łe imàjini par includer łe informasion memorixae inte łe pàjine de descrision de łe imàjini che łe dopara i modełi doparà de sołito so Wikimedia Commons",
+	"commonsmetadata-trackingcategory-no-license": "File sensa łisensa łejìbiłe in automàtego",
+	"commonsmetadata-trackingcategory-no-license-desc": "El file no'l ga gnanca un modeło de łisensa [{{MediaWiki:Commonsmetadata-doc-url}} łejìbiłe in automàtego].",
+	"commonsmetadata-trackingcategory-no-description": "File sensa descrision łejìbiłe in automàtego",
+	"commonsmetadata-trackingcategory-no-description-desc": "El file no'l ga un modeło de informasion [{{MediaWiki:Commonsmetadata-doc-url}} łejìbiłe in automàtego], o el canpo de ła descrision no'l xe conpiłà.",
+	"commonsmetadata-trackingcategory-no-author": "File sensa autor łejìbiłe in automàtego",
+	"commonsmetadata-trackingcategory-no-author-desc": "El file no'l ga un modeło de informasion [{{MediaWiki:Commonsmetadata-doc-url}} łejìbiłe in automàtego], o el canpo de l'autor no'l xe conpiłà.",
+	"commonsmetadata-trackingcategory-no-source": "File sensa fonte łejìbiłe in automàtego",
+	"commonsmetadata-trackingcategory-no-source-desc": "El file no'l ga un modeło de informasion [{{MediaWiki:Commonsmetadata-doc-url}} łejìbiłe in automàtego], o el canpo de ła fonte no'l xe conpiłà.",
+	"commonsmetadata-trackingcategory-no-patent": "File sensa breveti łejìbiłi in automàtego",
+	"commonsmetadata-trackingcategory-no-patent-desc": "El file no'l ga un modeło de breveti [{{MediaWiki:Commonsmetadata-doc-url}} łejìbiłe in automàtego]."
+}
