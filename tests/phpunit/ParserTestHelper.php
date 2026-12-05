@@ -127,7 +127,6 @@ class ParserTestHelper {
 	 */
 	public function getLocalFile( $description, $categories, $mime = 'image/jpeg' ) {
 		$file = $this->testCase->getMockBuilder( LocalFile::class )
-			->setMockClassName( 'LocalFileMock' )
 			->disableOriginalConstructor()
 			->getMock();
 		$file->expects( $this->testCase->any() )
@@ -173,7 +172,6 @@ class ParserTestHelper {
 	 */
 	public function getForeignDbFile( $description, $categories ) {
 		$file = $this->testCase->getMockBuilder( ForeignDBFile::class )
-			->setMockClassName( 'ForeignDBFileMock' )
 			->disableOriginalConstructor()
 			->getMock();
 		$file->expects( $this->testCase->any() )
