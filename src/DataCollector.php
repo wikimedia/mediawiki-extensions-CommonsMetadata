@@ -3,9 +3,9 @@
 namespace CommonsMetadata;
 
 use InvalidArgumentException;
-use LogicException;
 use MediaWiki\FileRepo\File\File;
 use MediaWiki\FileRepo\File\ForeignAPIFile;
+use MediaWiki\FileRepo\File\ForeignDBFile;
 use MediaWiki\FileRepo\File\LocalFile;
 use MediaWiki\Language\Language;
 use MediaWiki\Linker\Linker;
@@ -267,7 +267,7 @@ class DataCollector {
 		# descriptionCacheExpiry (disabled on Wikimedia).
 		$text = $file->getDescriptionText( $language );
 
-		if ( get_class( $file ) == LocalFile::class || get_class( $file ) == 'LocalFileMock' ) {
+		if ( $file instanceof LocalFile ) {
 			// LocalFile gets the text in a different way, and ends up with different output
 			// (specifically, relative instead of absolute URLs), so transform local URLs
 			// to absolute URLs after parse.
@@ -285,13 +285,13 @@ class DataCollector {
 	protected function getCategories( File $file, array $data ) {
 		$categories = [];
 
-		if ( is_a( $file, 'LocalFileMock' ) || is_a( $file, 'ForeignDBFileMock' ) ) {
-			if ( !defined( 'MW_PHPUNIT_TEST' ) ) {
-				throw new LogicException( 'Can only be called in tests' );
-			}
-			// with all the hard-coded dependencies, mocking categoriy retrieval properly is
-			// pretty much impossible
-			// @phan-suppress-next-line PhanUndeclaredClassStaticProperty
+		if (
+			defined( 'MW_PHPUNIT_TEST' )
+			// Mock category retrieval does not apply to ParserTestHelper::getForeignApiFile
+			&& ( $file instanceof LocalFile || $file instanceof ForeignDBFile )
+			&& class_exists( ParserTestHelper::class )
+			&& ParserTestHelper::$mockedCategories
+		) {
 			return ParserTestHelper::$mockedCategories[$file->getDescriptionText( $this->language )] ?? [];
 		} elseif ( $file instanceof LocalFile ) {
 			// for local or shared DB files (which are also LocalFile subclasses)
