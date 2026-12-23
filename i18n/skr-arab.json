@@ -1,0 +1,18 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"commonsmetadata-desc": "تصویر معلومات API ماڈیول دی \"extmetadata\" خصوصیت کوں وڌیندا ہے تاں جو اوہ معلومات شامل تھیوے جیہڑی تصویر وضاحت صفحیاں وچ رکھی ویندی ہے جیہڑے Wikimedia Commons تے عام طور تے ورتے ونڄݨ آلے سانچے ورتیندن",
+	"commonsmetadata-trackingcategory-no-license": "بغیر مشین پڑھݨ آلے لائسنس فائلاں",
+	"commonsmetadata-trackingcategory-no-license-desc": "فائل وچ کوئی [{{MediaWiki:Commonsmetadata-doc-url}} مشین پڑھݨ آلی] اجازت سانچہ نئیں ہے۔",
+	"commonsmetadata-trackingcategory-no-description": "بغیر مشین پڑھݨ آلی وضاحت فائلاں",
+	"commonsmetadata-trackingcategory-no-description-desc": "فائل وچ کوئی [{{MediaWiki:Commonsmetadata-doc-url}} مشین پڑھݨ آلا] معلومات سانچہ کائنی، یا اوندا وضاحت خانہ بھریا کائنی ڳیا۔",
+	"commonsmetadata-trackingcategory-no-author": "بغیر مشین پڑھݨ آلے مصنف فائلاں",
+	"commonsmetadata-trackingcategory-no-author-desc": "فائل وچ کوئی [{{MediaWiki:Commonsmetadata-doc-url}} مشین پڑھݨ آلا] معلومات سانچہ کائنی، یا اوندا مصنف خانہ بھریا کائنی ڳیا۔",
+	"commonsmetadata-trackingcategory-no-source": "بغیر مشین پڑھݨ آلے ماخذ فائلاں",
+	"commonsmetadata-trackingcategory-no-source-desc": "فائل وچ کوئی [{{MediaWiki:Commonsmetadata-doc-url}} مشین پڑھݨ آلا] معلومات سانچہ کائنی، یا اوندا ماخذ خانہ بھریا کائنی ڳیا۔",
+	"commonsmetadata-trackingcategory-no-patent": "بغیر مشین پڑھݨ آلے پیٹنٹ فائلاں",
+	"commonsmetadata-trackingcategory-no-patent-desc": "فائل وچ کوئی [{{MediaWiki:Commonsmetadata-doc-url}} مشین پڑھݨ آلا] پیٹنٹ سانچہ کائنی۔"
+}
